@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishmam Arafat — Performance Marketer & GA4 Conversion Architect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0f0f13;
+      --surface-card: #14141a;
+      --text: #f4f4f6;
+      --text-muted: #8e8e9c;
+      --accent: #d9542b; /* Cinematic Neon Copper */
+      --accent-glow: rgba(217, 84, 43, 0.15);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-focus: rgba(217, 84, 43, 0.4);
+      --grid-line: rgba(255, 255, 255, 0.015);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    /* NEO-NOIR INDUSTRIAL GRID LAYOUT OVERLAY */
+    .grid-matrix-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TYPOGRAPHY CONFIGURATION */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'DM Mono', monospace; text-transform: uppercase; }
+
+    /* NAVIGATION SYSTEM */
+    nav {
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(20px);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* EDITORIAL HERO BLOCK */
+    header {
+      padding: 220px 0 120px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid rgba(217, 84, 43, 0.25);
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: var(--accent-glow);
+      margin-bottom: 32px;
+    }
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse-kf 2s infinite;
+    }
+    @keyframes pulse-kf {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    header h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      max-width: 960px;
+      margin-bottom: 32px;
+    }
+    header h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .hero-pitch {
+      font-size: clamp(16px, 2vw, 21px);
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+    .action-row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      padding: 18px 36px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-block;
+    }
+    .btn-solid { background: var(--accent); color: white; border: 1px solid var(--accent); }
+    .btn-solid:hover { background: #be4621; border-color: #be4621; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.01); }
+    .btn-outline:hover { border-color: var(--text); background: rgba(255,255,255,0.04); }
+
+    /* STRUCTURAL SECTIONING LAYOUT */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 64px;
+      padding: 120px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 912px) {
+      .grid-layout { grid-template-columns: 1fr; gap: 48px; padding: 80px 0; }
+    }
+    .side-panel-sticky { position: sticky; top: 130px; height: fit-content; }
+    .side-meta-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+    .side-panel-sticky h2 { font-size: 40px; font-weight: 700; }
+
+    /* PARAGRAPH ARCHITECTURE & SKILL PROTOCOLS */
+    .block-paragraph { font-size: 16px; line-height: 1.85; color: #d1d1d6; margin-bottom: 28px; font-weight: 300; }
+    .block-paragraph strong { color: var(--text); font-weight: 500; }
+    .matrix-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+    .matrix-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 8px 16px;
+      border-radius: 4px;
+      color: #e4e4e7;
+    }
+
+    /* REVENUE / TRACKING UPLIFT ENGINE (CALCULATOR) */
+    .engine-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px;
+      margin-top: 16px;
+      position: relative;
+    }
+    .engine-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .engine-grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+    @media(max-width: 640px) { .engine-grid-inputs { grid-template-columns: 1fr; } }
+    .input-field-wrapper label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .input-field-wrapper input {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 15px;
+      transition: border-color 0.2s ease;
+    }
+    .input-field-wrapper input:focus { border-color: var(--border-focus); outline: none; }
+    .engine-display-panel {
+      background: #09090b;
+      border-left: 3px solid var(--accent);
+      padding: 24px 32px;
+      border-radius: 4px;
+    }
+    .output-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .output-block .out-tag { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+    .output-block .out-num { font-size: 28px; font-weight: 700; color: var(--text); margin-top: 6px; }
+    .output-block .out-num.alert-glow { color: var(--accent); text-shadow: 0 0 15px rgba(217, 84, 43, 0.2); }
+
+    /* CORE PERFORMANCE MODULES (SERVICES) */
+    .modules-container { display: flex; flex-direction: column; gap: 28px; }
+    .module-item {
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      padding: 40px;
+      border-radius: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .module-item:hover { border-color: rgba(217, 84, 43, 0.35); transform: translateX(4px); }
+    .module-item h3 { font-size: 26px; margin-bottom: 14px; font-weight: 700; }
+    .module-item p { color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-bottom: 28px; font-weight: 300; }
+    .module-data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .module-cost { font-family: 'DM Mono', monospace; font-size: 15px; }
+    .module-cost span { color: var(--accent); font-weight: 600; }
+    .module-speed { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    /* PROVEN OPERATIONAL HISTORIES */
+    .history-container { display: flex; flex-direction: column; gap: 56px; }
+    .history-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-card);
+      overflow: hidden;
+    }
+    .history-masthead {
+      padding: 32px 40px;
+      background: linear-gradient(135deg, #131317 0%, #1a1a22 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .history-brand { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; }
+    .history-timeline { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.05em; }
+    .history-content { padding: 40px; }
+    .history-context-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 12px; }
+    .history-content h4 { font-size: 22px; font-weight: 600; margin-bottom: 16px; }
+    .history-content p { color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-bottom: 28px; font-weight: 300; }
+    .history-metrics-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background: #09090b;
+      padding: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.01);
+    }
+    @media(max-width: 580px) { .history-metrics-matrix { grid-template-columns: 1fr; } }
+    .metric-cell .cell-lbl { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); }
+    .metric-cell .cell-val { font-size: 16px; font-weight: 600; color: var(--text); margin-top: 6px; }
+
+    /* FOOTER & LIVE TERMINAL CONNECT */
+    footer { padding: 140px 0 100px 0; background: #040406; text-align: center; border-top: 1px solid var(--border); }
+    .footer-h { font-size: 52px; font-weight: 900; margin-bottom: 20px; }
+    .footer-sub { color: var(--text-muted); max-width: 560px; margin: 0 auto 48px; font-size: 16px; line-height: 1.65; font-weight: 300; }
+    .terminal-links { display: flex; justify-content: center; gap: 36px; font-family: 'DM Mono', monospace; font-size: 13px; flex-wrap: wrap; }
+    .terminal-links a { color: var(--text); text-decoration: none; transition: color 0.2s ease; padding: 6px 0; position: relative; }
+    .terminal-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.2s ease;
+    }
+    .terminal-links a:hover { color: var(--accent); }
+    .terminal-links a:hover::after { width: 100%; }
+    .footer-bottom-note { margin-top: 80px; font-family: 'DM Mono', monospace; font-size: 11px; color: #3a3a43; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+
+  <div class="grid-matrix-overlay"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">Ishmam<span>.</span></a>
+      <div class="nav-links">
+        <a href="#philosophy">Protocol</a>
+        <a href="#calculator">ROI Engine</a>
+        <a href="#services">Modules</a>
+        <a href="#provenance">Verification</a>
+        <a href="#connect">Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="status-pill">
+        <div class="status-pulse"></div>
+        Operational Deployment: Dhaka, Bangladesh
+      </div>
+      <h1>I engineer direct-response ad copy & <span>validated conversion tracking architectures.</span></h1>
+      <p class="hero-pitch">
+        Bridging the critical gap between high-converting customer psychology and meticulous technical infrastructure. I build zero-leak conversion setups designed exclusively to scale pipeline performance.
+      </p>
+      <div class="action-row">
+        <a href="#services" class="btn btn-solid">Explore Modules</a>
+        <a href="#connect" class="btn btn-outline">Initiate Direct System Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="philosophy" class="grid-section container grid-layout">
+    <div class="side-panel-sticky">
+      <div class="side-meta-tag">01 / Protocol</div>
+      <h2>The Core Mandate</h2>
+    </div>
+    <div>
+      <p class="block-paragraph">
+        Most digital ad spend is systematically wasted because modern messaging speaks completely to internal corporate benchmarks rather than cutting clean through the **target buyer's structural pain points**. 
+      </p>
+      <p class="block-paragraph">
+        Simultaneously, marketing funnels run with **silent analytics data drop-offs**—broken custom event parameters, misconfigured conversion triggers, and corrupted attribution chains that lead to flawed growth projections.
+      </p>
+      <p class="block-paragraph">
+        By synthesizing rigorous data models from an elite undergraduate framework in **Quantitative Finance and Economics at the Institute of Business Administration (IBA), University of Dhaka**, with advanced technical implementation, I isolate and fix these exact infrastructure holes. The result is absolute data certainty paired with ad copy written to convert traffic into revenue.
+      </p>
+      <div class="matrix-tags">
+        <span class="matrix-tag">Quantitative Capital Alignment</span>
+        <span class="matrix-tag">Direct-Response Ad Architecture</span>
+        <span class="matrix-tag">Google Analytics 4 Forensics</span>
+        <span class="matrix-tag">B2B Attributive Logic</span>
+        <span class="matrix-tag">Conversion Drop-off Auditing</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="grid-section container grid-layout">
+    <div class="side-panel-sticky">
+      <div class="side-meta-tag">02 / Diagnostic</div>
+      <h2>Performance Modeling</h2>
+    </div>
+    <div>
+      <p class="block-paragraph">
+        Run your operational pipeline metrics through this simulator to visually calculate the baseline financial scale unlocked when you remove silent tracking leaks and deploy high-intent messaging infrastructure.
+      </p>
+      
+      <div class="engine-card">
+        <div class="engine-grid-inputs">
+          <div class="input-field-wrapper">
+            <label>Monthly Clicks (Traffic Ingestion)</label>
+            <input type="number" id="calc-traffic" value="25000" oninput="runOptimizationEngine()">
+          </div>
+          <div class="input-field-wrapper">
+            <label>Current Conversion Baseline (%)</label>
+            <input type="number" id="calc-cr" value="1.2" step="0.1" oninput="runOptimizationEngine()">
+          </div>
+        </div>
+        <div class="engine-grid-inputs">
+          <div class="input-field-wrapper">
+            <label>Average Contract Value / AOV ($)</label>
+            <input type="number" id="calc-aov" value="65" oninput="runOptimizationEngine()">
+          </div>
+          <div class="input-field-wrapper">
+            <label>System Optimization Impact Strategy</label>
+            <input type="text" value="+0.8% Attributive & Messaging Delta" disabled style="opacity: 0.5; background: #1a1a24;">
+          </div>
+        </div>
+
+        <div class="engine-display-panel">
+          <div class="output-flex">
+            <div class="output-block">
+              <div class="out-tag">// Baseline Revenue Trace</div>
+              <div class="out-num" id="res-curr">$19,500</div>
+            </div>
+            <div class="output-block">
+              <div class="out-tag">// Optimized Capital Ingestion</div>
+              <div class="out-num alert-glow" id="res-opt">$32,500</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="grid-section container grid-layout">
+    <div class="side-panel-sticky">
+      <div class="side-meta-tag">03 / Implementation</div>
+      <h2>Contract Deliverables</h2>
+    </div>
+    <div class="modules-container">
+      
+      <div class="module-item">
+        <h3>High-Converting Facebook Ad Copy Pack</h3>
+        <p>Three mathematically isolated, psychology-driven ad copy variations engineered around distinct marketing angles: precise pain-point framing, intense immediate desire building, and friction-free actions. Developed completely from custom competitor analysis to transform cold impressions into verified acquisitions.</p>
+        <div class="module-data-row">
+          <div class="module-cost">Fixed Contract Value: <span>$10</span></div>
+          <div class="module-speed">24-Hour Velocity Delivery</div>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <h3>Google Analytics 4 Forensic Technical Audit</h3>
+        <p>A comprehensive structural sweep of your entire analytics perimeter. I manually trace and diagnose custom parameters, web data streams, tag managers, product purchase data, and key conversion criteria. You receive an un-fillered, actionable report outlining explicit instructions to repair configuration errors.</p>
+        <div class="module-data-row">
+          <div class="module-cost">Fixed Contract Value: <span>$25</span></div>
+          <div class="module-speed">48-Hour Technical Sweep</div>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <h3>Growth Marketing Architecture & Funnel Strategy Retainer</h3>
+        <p>Ongoing structural performance optimization mapping programmatic content frameworks, data attribution configurations, lead magnet creation pipelines, and routine conversion sequence sprints to scale clean client acquisition pipelines.</p>
+        <div class="module-data-row">
+          <div class="module-cost">Strategic Retainer: <span>From $150 / mo</span></div>
+          <div class="module-speed">Ongoing Monthly Sprints</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="provenance" class="grid-section container grid-layout">
+    <div class="side-panel-sticky">
+      <div class="side-meta-tag">04 / Provenance</div>
+      <h2>Verified Case Architecture</h2>
+    </div>
+    <div class="history-container">
+
+      <div class="history-card">
+        <div class="history-masthead">
+          <div class="history-brand">AaladinAI</div>
+          <div class="history-timeline">Jan 2026 — Present</div>
+        </div>
+        <div class="history-content">
+          <div class="history-context-tag">Active Technical Execution</div>
+          <h4>Marketing Associate // B2B AI Infrastructure Positioning</h4>
+          <p>Tasked with building and scaling end-to-end digital communications, organic positioning blueprints, and performance ingestion funnels to introduce complex artificial intelligence and operational digital tech solutions into enterprise pipelines.</p>
+          <div class="history-metrics-matrix">
+            <div class="metric-cell">
+              <div class="cell-lbl">Core Directives</div>
+              <div class="cell-val">B2B Content Pipelines</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">Analytics Verification</div>
+              <div class="cell-val">Attribution Auditing</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">Platform Domain</div>
+              <div class="cell-val">GA4 Enterprise Frameworks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <div class="history-masthead">
+          <div class="history-brand">MTB Application 'Neo' Chatbot</div>
+          <div class="history-timeline">Feb 2026 Integration</div>
+        </div>
+        <div class="history-content">
+          <div class="history-context-tag">Product Architecture Project</div>
+          <h4>Conversational AI UX Framework Design</h4>
+          <p>Collaborated completely on drafting the end-to-end strategic proposal, behavioral logic rules, and client acquisition flow frameworks for an integrated artificial intelligence customer dialogue agent within Mutual Trust Bank's mobile banking system app ecosystem, Neo.</p>
+          <div class="history-metrics-matrix">
+            <div class="metric-cell">
+              <div class="cell-lbl">Target Sector</div>
+              <div class="cell-val">Mobile Digital Fintech</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">Asset Engineered</div>
+              <div class="cell-val">UX Pitch Architecture</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">Underlying Logic</div>
+              <div class="cell-val">Quantitative Capital Flow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <div class="history-masthead">
+          <div class="history-brand">Blueprint Education</div>
+          <div class="history-timeline">Established Co-Founder Tenure</div>
+        </div>
+        <div class="history-content">
+          <div class="history-context-tag">Startup Infrastructure Launch</div>
+          <h4>Bootstrapped Digital Go-To-Market Mechanics</h4>
+          <p>Engineered comprehensive brand voice profiles, acquisition funnels, and programmatic scaling architectures completely from absolute ground zero, maximizing audience traction on a lean, self-funded framework.</p>
+          <div class="history-metrics-matrix">
+            <div class="metric-cell">
+              <div class="cell-lbl">Capital Status</div>
+              <div class="cell-val">100% Bootstrapped</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">Funnel Strategy</div>
+              <div class="cell-val">Organic Acquisition Loops</div>
+            </div>
+            <div class="metric-cell">
+              <div class="cell-lbl">System Base</div>
+              <div class="cell-val">Ground-Up Marketing Stack</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="connect">
+    <div class="container">
+      <div class="footer-h">Initiate Pipeline Protocol.</div>
+      <p class="footer-sub">
+        Currently taking on active direct-response copywriting contracts, standalone forensic GA4 setups, and monthly growth sprint retainers. Based in Dhaka, Bangladesh.
+      </p>
+      <div class="terminal-links">
+        <a href="https://linkedin.com/in/arafat-ishmam" target="_blank">// LinkedIn Secure Connection</a>
+        <a href="https://contra.com/ishmam_arafat_lkm00uoe/work?r=ishmam_arafat_lkm00uoe" target="_blank">// Contra Global Node</a>
+        <a href="mailto:ishmam1709@gmail.com">// Mail Portal: ishmam1709@gmail.com</a>
+        <a href="tel:+8801314998182">// Secure Direct Line: +8801314998182</a>
+      </div>
+      <div class="footer-bottom-note">
+        &copy; 2026 Ishmam Arafat. Google Analytics 4 Certified. Systems Optimization Verified. Built to Scale.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function runOptimizationEngine() {
+      const traffic = parseFloat(document.getElementById('calc-traffic').value) || 0;
+      const currentCR = parseFloat(document.getElementById('calc-cr').value) || 0;
+      const aov = parseFloat(document.getElementById('calc-aov').value) || 0;
+
+      // Computational logic for growth conversions
+      const currentRevenue = (traffic * (currentCR / 100)) * aov;
+      
+      // Models a hyper-realistic 0.8% absolute optimization lift on conversion rates
+      const optimizedCR = currentCR + 0.8;
+      const optimizedRevenue = (traffic * (optimizedCR / 100)) * aov;
+
+      document.getElementById('res-curr').textContent = '$' + Math.round(currentRevenue).toLocaleString();
+      document.getElementById('res-opt').textContent = '$' + Math.round(optimizedRevenue).toLocaleString();
+    }
+
+    // Initialize state on render sequence
+    window.onload = function() {
+      runOptimizationEngine();
+    };
+  </script>
+</body>
+</html>
